@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* Component CSS stays unlayered (as in the reference) so it wins over utilities where both apply. */
+@import "../styles/components/lenis.css";
+@import "../styles/components/header.css";
+@import "../styles/components/footer.css";
+@import "../styles/components/pup.css";
+@import "../styles/components/poster.css";
+@import "../styles/components/hero.css";
+@import "../styles/components/meet.css";
+@import "../styles/components/paths.css";
+@import "../styles/components/chat.css";
+@import "../styles/components/passport.css";
+@import "../styles/components/polaroid.css";
+@import "../styles/components/dusk.css";
+@import "../styles/components/night.css";
+@import "../styles/components/house.css";
+@import "../styles/components/paper.css";
+@import "../styles/components/sketch.css";
+@import "../styles/components/storybook.css";
+@import "../styles/components/tickets.css";
+@import "../styles/components/families.css";
+@import "../styles/components/journeys.css";
+@import "../styles/components/faq.css";
+@import "../styles/components/contact.css";
+@import "../styles/components/curtain.css";
+
+/* ── Design tokens (docs/PLAN.md §2.3) ─────────────────────────────── */
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hand: var(--font-shantell), ui-rounded, "Comic Sans MS", cursive;
+
+  --color-milk: #fffdf8;
+  --color-honey: #f2be6b;
+  --color-honey-soft: #fbe3b4;
+  --color-cocoa: #2a170e;
+  --color-cocoa-soft: #5a3a28;
+  --color-toffee: #c2622b;
+  --color-toffee-deep: #a24a1a;
+  --color-toffee-ink: #8e3f15;
+  --color-blush: #f9cdbf;
+  --color-sky: #bfddf5;
+  --color-sky-deep: #2f6e9e;
+
+  --ease-pounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+    --gutter: clamp(1rem, 4vw, 3.5rem);
+    --header-h: 4.75rem;
+    --bar-h: 0px;
+    --quilt-h: clamp(4.5rem, 12vh, 8rem);
+    accent-color: var(--color-toffee-deep);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-milk);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-honey);
+    color: var(--color-cocoa);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-toffee-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --header-h: 4rem;
+      --bar-h: calc(4rem + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* Reduced motion: every transition and animation snaps straight to its end state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Shared components ─────────────────────────────────────────────── */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      transform 0.35s var(--ease-pounce),
+      background-color 0.25s ease,
+      box-shadow 0.35s var(--ease-silk);
+  }
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-primary {
+    background: var(--color-toffee-deep);
+    color: var(--color-milk);
+    box-shadow: 0 0.5rem 0 -0.15rem var(--color-cocoa);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0.7rem 0 -0.15rem var(--color-cocoa);
+    transform: translateY(-2px) rotate(-1deg);
+  }
+
+  .btn-ghost {
+    border: 2px solid var(--color-cocoa);
+    background: transparent;
+    color: var(--color-cocoa);
+  }
+  .btn-ghost:hover {
+    background: var(--color-cocoa);
+    color: var(--color-milk);
+  }
+
+  .btn-whatsapp {
+    background: #1f7a4d;
+    color: #fff;
+    box-shadow: 0 0.5rem 0 -0.15rem var(--color-cocoa);
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px) rotate(1deg);
+  }
+
+  .link-ink {
+    color: var(--color-toffee-ink);
+    text-decoration: underline 2px color-mix(in oklab, var(--color-toffee) 55%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .link-ink:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-honey-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Hand-drawn strokes inside illustrations */
+  .ink {
+    fill: none;
+    stroke: var(--color-cocoa);
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pup-buddy {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ── Type & layout utilities ───────────────────────────────────────── */
+@utility font-plush {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+@utility font-plush-text {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 36;
+}
+
+@utility font-scrawl {
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 60, "BNCE" 30;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-giant {
+  font-size: clamp(3.1rem, 9.4vw, 9.75rem);
+}
+
+@utility text-huge {
+  font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+}
+
+@utility text-big {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+}
+
+@utility text-lede {
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+}
+
+@utility gutter {
+  padding-inline: var(--gutter);
+}
+@utility measure {
+  max-width: 62ch;
+}
+
+/* Scenes paint their own sky (docs/PLAN.md §5) */
+.tp-scene {
+  --ink: var(--color-cocoa);
+  --ink-soft: var(--color-cocoa-soft);
+  position: relative;
+  color: var(--ink);
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+}
+/* Dusk, night and the FAQ room: milk ink on the dark sky */
+.tp-scene[data-tone="dark"] {
+  --ink: var(--color-milk);
+  --ink-soft: #fffdf8cc;
+  --ink-soft: color-mix(in oklab, var(--color-milk) 80%, transparent);
+}
+
+/* A paw for the pointer on mouse and trackpad (pressed paw over anything clickable) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    cursor: url(/cursor/paw.svg) 9 6, auto;
+  }
+  :is(a, button, summary, label[for], [role="button"], [role="tab"], select, input[type="checkbox"], input[type="radio"], input[type="submit"]) {
+    cursor: url(/cursor/paw-press.svg) 9 6, pointer;
+  }
+  :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="range"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+  :is(p, h1, h2, h3, h4, li, blockquote, figcaption, dd, dt) {
+    cursor: inherit;
+  }
+  :is(.pup-buddy[data-live] > svg, .pup-actor svg) :is(path, ellipse, circle) {
+    cursor: url(/cursor/paw-press.svg) 9 6, pointer;
+  }
+}
