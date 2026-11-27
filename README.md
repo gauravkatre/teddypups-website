@@ -1,8 +1,7 @@
 # TeddyPups U.A.E. — a faithful clone
 
-[![CI](https://github.com/Tanmay-Singh-24/teddypups-clone/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanmay-Singh-24/teddypups-clone/actions/workflows/ci.yml)
 
-**Live:** https://teddypups-tanmay.vercel.app · **Reference:** https://puppy.instabizweb.com
+**Live:** https://teddypups-website02-rxc633h43-katregaurav02-6690s-projects.vercel.app · **Reference:** https://puppy.instabizweb.com
 
 A pixel-faithful rebuild of the TeddyPups U.A.E. puppy site, built for the Insta Biz Web technical assignment: all 49 pages, the homepage's eight-scene scroll story, the pinned hallway of doors, the WhatsApp-style journey, the page curtain and Teddy, the mascot who walks the homepage with you.
 
